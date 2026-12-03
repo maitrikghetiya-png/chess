@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * QUAD AI Internal Chess Championship 2026 — Design System Tokens
+ * Light & Dark surface variables anchored on Navy (#14243A), Gold (#D7A642),
+ * White (#FFFFFF), Background (#F5F7FA), and Text (#202833).
+ */
+:root {
+  --brand-navy: #14243A;
+  --brand-navy-hover: #1D3352;
+  --brand-navy-deep: #0B1523;
+  --brand-gold: #D7A642;
+  --brand-gold-hover: #C4932F;
+  --brand-gold-soft: rgba(215, 166, 66, 0.14);
+
+  --surface-canvas: #F5F7FA;
+  --surface-primary: #FFFFFF;
+  --surface-muted: #EBEEF4;
+  --surface-elevated: #FFFFFF;
+
+  --text-primary: #202833;
+  --text-secondary: #526071;
+  --text-tertiary: #738296;
+
+  --border-subtle: #DCE2EC;
+  --border-strong: #C2CBD8;
+
+  --shadow-resting: 0 1px 2px rgba(20, 36, 58, 0.05), 0 4px 12px rgba(20, 36, 58, 0.04);
+  --shadow-elevated: 0 4px 10px rgba(20, 36, 58, 0.06), 0 14px 28px rgba(20, 36, 58, 0.08);
+  --shadow-hover: 0 6px 16px rgba(20, 36, 58, 0.08), 0 18px 34px rgba(20, 36, 58, 0.1);
+}
+
+.dark {
+  --surface-canvas: #0B1523;
+  --surface-primary: #14243A;
+  --surface-muted: #1B2F4B;
+  --surface-elevated: #192C46;
+
+  --text-primary: #F5F7FA;
+  --text-secondary: #B8C4D4;
+  --text-tertiary: #8A9BB0;
+
+  --border-subtle: #253A57;
+  --border-strong: #344F75;
+
+  --shadow-resting: 0 1px 2px rgba(4, 9, 17, 0.35), 0 6px 16px rgba(4, 9, 17, 0.28);
+  --shadow-elevated: 0 6px 14px rgba(4, 9, 17, 0.4), 0 18px 36px rgba(4, 9, 17, 0.42);
+  --shadow-hover: 0 8px 20px rgba(4, 9, 17, 0.48), 0 22px 42px rgba(4, 9, 17, 0.5);
+}
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy: var(--brand-navy);
+  --color-navy-hover: var(--brand-navy-hover);
+  --color-navy-950: var(--brand-navy-deep);
+  --color-gold: var(--brand-gold);
+  --color-gold-hover: var(--brand-gold-hover);
+  --color-gold-soft: var(--brand-gold-soft);
+
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-primary);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-subtle: var(--text-tertiary);
+
+  --color-border-hairline: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --shadow-card: var(--shadow-resting);
+  --shadow-card-elevated: var(--shadow-elevated);
+  --shadow-card-hover: var(--shadow-hover);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle chess-inspired architectural board pattern */
+.chess-grid-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(20, 36, 58, 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(20, 36, 58, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(20, 36, 58, 0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(20, 36, 58, 0.04) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+}
+
+.dark .chess-grid-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(215, 166, 66, 0.045) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(215, 166, 66, 0.045) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(215, 166, 66, 0.045) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(215, 166, 66, 0.045) 75%);
+}
