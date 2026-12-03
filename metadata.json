@@ -1,0 +1,6 @@
+{
+  "name": "QUAD AI Internal Chess Championship 2026",
+  "description": "Official tournament portal for the QUAD AI Internal Chess Championship 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
